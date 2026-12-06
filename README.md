@@ -46,6 +46,7 @@ SquelchBox runs your radio from the computer over its USB cable: tuning, meters,
 - Check-in log: Radio, Drive-by and Web (Facebook) check-ins, with the time, frequency, channel and signal filled in.
 - Built-in database of every net, person and check-in. First-timers are flagged automatically and returning people are welcomed back with their name and location. Notes per person and per check-in, past nets by date, and a People tab with each person's history (the Net Log and People tabs come with the AM Radio Roundup theme).
 - Saves a CSV copy of every net, and can import saved CSV nets (for example a typed-up paper sheet).
+- **Share the check-in list on Facebook**: one click copies a tidy list of who checked in (numbered, first-timers starred, names optional), or copies it and opens your Facebook group or page so you just paste and post.
 
 **Stream mode** (for Facebook Live and similar, captured with OBS)
 
@@ -57,6 +58,7 @@ SquelchBox runs your radio from the computer over its USB cable: tuning, meters,
 
 **Themes**
 - SquelchBox (blue), **AM Radio Roundup**, Night (red, easy on the eyes) and Green screen.
+- Your own call-sign text or header image and logo, and a switch to show or hide the radio type (e.g. FTDX10) in the top bar.
 
 **Updates and logs**
 - Updates itself from this page (Settings → Updates), checking every download against its checksum.
@@ -114,8 +116,16 @@ Plug the radio into the computer with a USB cable and start SquelchBox. It finds
 3. **Set up your microphone** on the **TX** tab: choose the mic and gain, then shape your audio with the **TX audio EQ** (8 bands, compressor, low / high cut and presets).
 4. **Check how you sound** with **Hold to test mic**. It records and plays back what you would send, without keying the radio.
 5. **Transmit.** Hold **Hold to talk** (or tick *Click on / click off*), or turn on **VOX** and set its sensitivity and hang time. The time-out stops a stuck transmission. SquelchBox only transmits inside the allowed bands.
-6. **Record.** Click **● REC** to record what you're hearing; the **Record** tab plays back and saves recordings.
-7. **Send a recording on the air.** On the **Record** tab, tick *Allow sending a recording over the air*. Each recording gets a red **TX ▶** button: click it twice to send. SquelchBox keys the radio, plays the recording into it (you hear it too), and unkeys when it ends. Click **■ Stop TX** or the PTT button to stop early. Set the level with **TX level**; a recording longer than your TX time-out is not sent.
+6. **Record** what you hear with **● REC**, and send a recording over the air from the **Record** tab (see below).
+
+### Recording, and playing a recording on the air
+
+<p align="center"><img src="img/guide-record.png" width="560" alt="Record tab with its parts labelled"></p>
+
+1. **Record what you hear.** Click **● REC** under the scope, or **● Record** on the **Record** tab. Set the longest recording with *Max* (1 second to 5 minutes). Each recording is saved as a WAV file named with the date, time, frequency and mode.
+2. **Play, save or delete** from the list: ▶ plays it on your speakers, **Save as** saves a copy anywhere, ✕ deletes it (click twice).
+3. **Send a recording over the air** (optional). Tick *Allow sending a recording over the air*, and each recording gets a red **TX ▶** button. Click it twice to send: SquelchBox keys the radio, plays the recording into it instead of your mic (you hear it too) and unkeys when it ends. Click **■ Stop TX** or the PTT button to stop early.
+4. Set **TX level** for recordings; it's separate from your mic gain. Band lock, transmit limits and the TX time-out still apply, and a recording longer than your time-out isn't sent.
 
 ### Stream mode: running a net live
 
@@ -127,7 +137,18 @@ Plug the radio into the computer with a USB cable and start SquelchBox. It finds
 4. The frequency, 11 m channel and meter buttons work the same as on the main screen, so you can change channel or meter view on air.
 5. To leave, move the mouse to the **top-right corner** and click **Exit stream mode** (or press **F9**). The same corner has **Full screen** and a **1080p window** button for a clean capture.
 
-Switch to the **AM Radio Roundup** theme (Settings → App theme) to get the **Net Log** and **People** tabs on the left of the main screen: tonight's check-ins, past nets by date, CSV import and each person's history. Every net is also saved as a CSV file.
+### Net log, and sharing the check-ins on Facebook
+
+Switch to the **AM Radio Roundup** theme (Settings → App theme) to get the **Net Log** and **People** tabs on the left of the main screen: tonight's check-ins, past nets by date, CSV import and export, and each person's history. Every net is also saved as a CSV file.
+
+<p align="center"><img src="img/guide-facebook.png" width="1000" alt="Sharing a net's check-ins on Facebook, with its parts labelled"></p>
+
+1. After the net, click **Post to Facebook** under tonight's list (or open a past net and click **facebook**).
+2. Check the post in the preview. Choose numbering, names and locations (off by default, since the post is public), Drive-by / Web tags and first-timer stars, and change the title or closing line. You can also edit the text directly.
+3. Paste your Facebook group or page address into **Facebook link** once; it's remembered.
+4. Click **Copy and open Facebook**. Your group or page opens in your browser (sign in if asked): click *Write something…*, press **Ctrl+V** (**⌘V** on a Mac) and post. **Copy** just puts the list on the clipboard.
+
+Facebook doesn't allow apps to post to personal profiles or groups, which is why you paste the post yourself.
 
 ## Status
 
