@@ -40,6 +40,7 @@ SquelchBox runs your radio from the computer over its USB cable: tuning, meters,
 
 **Recording**
 - Record received audio, play it back and save it.
+- **Play a recording on the air** (optional, off by default): keys the transmitter, sends the recording instead of the mic and unkeys at the end, with its own TX level. Transmit limits and the time-out still apply.
 
 **Net control**
 - Check-in log: Radio, Drive-by and Web (Facebook) check-ins, with the time, frequency, channel and signal filled in.
@@ -114,6 +115,7 @@ Plug the radio into the computer with a USB cable and start SquelchBox. It finds
 4. **Check how you sound** with **Hold to test mic**. It records and plays back what you would send, without keying the radio.
 5. **Transmit.** Hold **Hold to talk** (or tick *Click on / click off*), or turn on **VOX** and set its sensitivity and hang time. The time-out stops a stuck transmission. SquelchBox only transmits inside the allowed bands.
 6. **Record.** Click **● REC** to record what you're hearing; the **Record** tab plays back and saves recordings.
+7. **Send a recording on the air.** On the **Record** tab, tick *Allow sending a recording over the air*. Each recording gets a red **TX ▶** button: click it twice to send. SquelchBox keys the radio, plays the recording into it (you hear it too), and unkeys when it ends. Click **■ Stop TX** or the PTT button to stop early. Set the level with **TX level**; a recording longer than your TX time-out is not sent.
 
 ### Stream mode: running a net live
 
