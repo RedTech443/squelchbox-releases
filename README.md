@@ -29,6 +29,7 @@ SquelchBox runs your radio from the computer over its USB cable: tuning, meters,
 **Scope and waterfall**
 - Live spectrum and waterfall of the received audio, laid out around the dial frequency and fitted to the receive filter.
 - Colour themes, including S-meter themes where a colour always means the same signal strength.
+- **Squelch in the app** (Settings → Radio): keeps the scope and waterfall live while squelched. The SQL slider draws a squelch line on the scope (amber = closed, green = open) and the app mutes Listen until a signal crosses it. The radio’s own squelch is held open, so turn its speaker down.
 
 **Receive audio**
 - Noise reduction, low / high cut, automatic and manual notch, 5-band EQ and AGC, with presets for SSB, AM, FM, CW and data.
