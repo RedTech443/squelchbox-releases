@@ -22,6 +22,7 @@ SquelchBox runs your radio from the computer over its USB cable, or over your ho
 **Radio control**
 - Big frequency display: scroll a digit to tune, or double-click the waterfall.
 - Mode, band and memory buttons, AF / RF / squelch, NB, DNR, NAR, ATT, IPO and AGC.
+- **RF power**: see and set the transmit power (5–100 W) with the **PWR** slider under *Transmit* on the main screen.
 - Analog S-meter and modulation meter, plus PO, SWR, ALC and VDD while transmitting. Switch the meter between S, COMP, ALC, PO, SWR, VDD and ID.
 - **11 m channel selector** under the frequency: scroll it, use the arrows, or click and type a channel (1–40 plus the alpha channels 3A, 7A, 11A, 15A and 19A).
 - Finds your radio automatically (radio type, port and speed).
@@ -128,7 +129,7 @@ One SquelchBox at a time can use the Pi. If you open SquelchBox on a second comp
 2. **Tune.** Scroll the mouse wheel over any digit of the frequency, type a frequency in **Tune** (`14.074` or `7074`), use the band and memory arrows, or double-click the waterfall.
 3. **Change channel on 11 m.** Hover over the channel under the frequency and scroll, click the small arrows, or click it and type a channel (`26`, `7A`, `CH 34`), then press Enter.
 4. **Choose the meter.** The small buttons under the S-meter switch it between S, COMP, ALC, PO, SWR, VDD and ID.
-5. **Set up the receiver.** Mode buttons, AF / RF / squelch sliders and NB, DNR, NAR, ATT, IPO and AGC are on the left. The **APP** button beside SQL switches between squelch in the app (the default) and the radio's own squelch; see below.
+5. **Set up the receiver.** Mode buttons, AF / RF / squelch sliders and NB, DNR, NAR, ATT, IPO and AGC are on the left. The **APP** button beside SQL switches between squelch in the app (the default) and the radio's own squelch; see below. **PWR** under *Transmit* shows and sets the radio's RF power (5–100 W).
 6. **Settings (gear).** Theme, radio type, Squelch on or off (and whether his eyes follow the mouse), showing the radio type in the top bar, transmit limits, updates and logs.
 
 ### Squelch and the scope
