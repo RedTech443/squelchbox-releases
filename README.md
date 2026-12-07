@@ -96,12 +96,13 @@ Plug the radio into the computer with a USB cable and start SquelchBox. It finds
 
 Instead of plugging the radio into your computer, you can plug it into a **Raspberry Pi** (Pi 3 or newer, Raspberry Pi OS) and SquelchBox, on Windows or Mac, reaches it over your home network.
 
-1. **On the Pi:** download `squelchbox-pi-armv7.tar.gz` (32-bit Raspberry Pi OS) or `squelchbox-pi-arm64.tar.gz` (64-bit: `uname -m` says `aarch64`) from the Releases page, copy it to the Pi and run:
+1. **On the Pi**, open a terminal (or SSH in) and run this one line:
    ```sh
-   tar xzf squelchbox-pi-*.tar.gz && cd squelchbox-pi-*/
-   sudo sh install.sh
+   curl -fsSL https://raw.githubusercontent.com/RedTech443/squelchbox-releases/main/install-pi.sh | sudo sh
    ```
-   It sets up a service that starts with the Pi and finds the radio and its USB audio. At the end it prints a **6-digit pairing code**; `sudo squelchbox-pi code` shows it again.
+   It works out which Pi you have, downloads the latest SquelchBox Pi from the Releases page, checks its checksum, and sets up a service that starts with the Pi and finds the radio and its USB audio. At the end it prints the Pi's address and a **6-digit pairing code**; `sudo squelchbox-pi code` shows the code again. Run the same line again any time to update it (your pairing code is kept).
+
+   Without the one-liner: download `squelchbox-pi-armv7.tar.gz` (32-bit Raspberry Pi OS) or `squelchbox-pi-arm64.tar.gz` (64-bit: `uname -m` says `aarch64`) from the Releases page, copy it to the Pi, then run `tar xzf squelchbox-pi-*.tar.gz && cd squelchbox-pi-*/ && sudo sh install.sh`.
 2. **In SquelchBox:** open **Settings ⚙ → Radio → Connection**, choose **Network**, enter the Pi's address (for example `10.1.2.165`) and the pairing code. Press **Test**, then **Connect**. The top bar shows `Pi 10.1.2.165 connected`, and the audio input and TX audio output switch to **Network (SquelchBox Pi)** by themselves.
 
 If the Pi's address changes, type the new one and press Connect again. A DHCP reservation in your router keeps the address fixed. If the network drops while you're transmitting, the Pi unkeys the radio within 3 seconds. Use this on your home network only: don't open port 7355 to the internet. To reach home from elsewhere, use a VPN.
