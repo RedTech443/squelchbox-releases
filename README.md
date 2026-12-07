@@ -31,7 +31,8 @@ SquelchBox runs your radio from the computer over its USB cable, or over your ho
 **Scope and waterfall**
 - Live spectrum and waterfall of the received audio, laid out around the dial frequency and fitted to the receive filter.
 - Colour themes, including S-meter themes where a colour always means the same signal strength.
-- **Squelch in the app** (the **APP** button beside the SQL slider, or Settings → Radio): keeps the scope and waterfall live while squelched. The SQL slider draws a squelch line on the scope (amber = closed, green = open) and the app mutes Listen until a signal crosses it. The radio’s own squelch is held open, so turn its speaker down.
+- **Squelch in the app** (on by default; the **APP** button beside the SQL slider turns it off and on): keeps the scope and waterfall live while squelched. The SQL slider draws a squelch line on the scope (amber = closed, green = open) and the app mutes Listen until a signal crosses it. The radio’s own squelch is held open, so turn its speaker down.
+- **Drag bar** between the scope and the waterfall: drag it to give strong signals more room, or the waterfall more history. Double-click it to reset.
 
 **Receive audio**
 - Noise reduction, low / high cut, automatic and manual notch, 5-band EQ and AGC, with presets for SSB, AM, FM, CW and data.
@@ -107,6 +108,8 @@ Instead of plugging the radio into your computer, you can plug it into a **Raspb
    Without the one-liner: download `squelchbox-pi-armv7.tar.gz` (32-bit Raspberry Pi OS) or `squelchbox-pi-arm64.tar.gz` (64-bit: `uname -m` says `aarch64`) from the Releases page, copy it to the Pi, then run `tar xzf squelchbox-pi-*.tar.gz && cd squelchbox-pi-*/ && sudo sh install.sh`.
 2. **In SquelchBox:** open **Settings ⚙ → Radio → Connection**, choose **Network**, enter the Pi's address (for example `10.1.2.165`) and the pairing code. Press **Test**, then **Connect**. The top bar shows `Pi 10.1.2.165 connected`, and the audio input and TX audio output switch to **Network (SquelchBox Pi)** by themselves.
 
+<p align="center"><img src="img/guide-pi.png" width="900" alt="Settings, Radio: connecting to a SquelchBox Pi, with its parts labelled"></p>
+
 If the Pi's address changes, type the new one and press Connect again. A DHCP reservation in your router keeps the address fixed. If the network drops while you're transmitting, the Pi unkeys the radio within 3 seconds.
 
 One SquelchBox at a time can use the Pi. If you open SquelchBox on a second computer, it takes over, and the first one stops and shows *in use by the SquelchBox at …; press Connect to take it back*. To update the Pi software, run the install line again. Use this on your home network only: don't open port 7355 to the internet. To reach home from elsewhere, use a VPN.
@@ -125,8 +128,17 @@ One SquelchBox at a time can use the Pi. If you open SquelchBox on a second comp
 2. **Tune.** Scroll the mouse wheel over any digit of the frequency, type a frequency in **Tune** (`14.074` or `7074`), use the band and memory arrows, or double-click the waterfall.
 3. **Change channel on 11 m.** Hover over the channel under the frequency and scroll, click the small arrows, or click it and type a channel (`26`, `7A`, `CH 34`), then press Enter.
 4. **Choose the meter.** The small buttons under the S-meter switch it between S, COMP, ALC, PO, SWR, VDD and ID.
-5. **Set up the receiver.** Mode buttons, AF / RF / squelch sliders and NB, DNR, NAR, ATT, IPO and AGC are on the left.
+5. **Set up the receiver.** Mode buttons, AF / RF / squelch sliders and NB, DNR, NAR, ATT, IPO and AGC are on the left. The **APP** button beside SQL switches between squelch in the app (the default) and the radio's own squelch; see below.
 6. **Settings (gear).** Theme, radio type, Squelch on or off (and whether his eyes follow the mouse), showing the radio type in the top bar, transmit limits, updates and logs.
+
+### Squelch and the scope
+
+<p align="center"><img src="img/guide-squelch.png" width="1000" alt="Squelch line on the scope, the APP button and the drag bar, labelled"></p>
+
+1. **Set the squelch** with the **SQL** slider. With **APP** lit (the default), the slider moves a dashed line across the scope instead of closing the radio's squelch, so the scope and waterfall keep showing every signal.
+2. **Read the line.** It's amber with *closed* while signals are below it and Listen is muted, and turns green with *open* when a signal crosses it. The **BUSY** light follows it too.
+3. **The radio's own squelch is held open** while APP is on, so its speaker isn't squelched: turn the radio's volume down and listen through SquelchBox. Click **APP** to go back to the radio's squelch (the waterfall then goes quiet whenever the radio squelches, because the radio mutes its USB audio).
+4. **Resize the scope.** Drag the bar between the signal and the waterfall up or down to see the whole of a strong signal or more waterfall history. It's remembered; double-click the bar to reset it.
 
 ### Audio and transmitting
 
