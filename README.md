@@ -3,7 +3,7 @@
 <h1 align="center">SquelchBox</h1>
 
 <p align="center"><b>A radio control deck and net-control station for Windows and Mac</b><br>
-Yaesu FTDX10 · Yaesu FT-891 · Icom IC-7300 / IC-7300 MK2</p>
+Yaesu FTDX10 · Yaesu FT-710 · Yaesu FT-891 · Icom IC-7300 / IC-7300 MK2</p>
 
 <p align="center">
   <a href="https://github.com/RedTech443/squelchbox-releases/releases/latest/download/SquelchBox-Setup.exe"><b>⬇ Download for Windows</b></a>
@@ -93,7 +93,7 @@ Your settings and net database are kept in `~/Library/Application Support/Squelc
 
 Plug the radio into the computer with a USB cable and start SquelchBox. It finds the radio's port and speed by itself; you can also choose them at the top of the window, and the radio type in **Settings → Radio**.
 
-- **FTDX10** and **IC-7300**: one USB cable carries both control and audio.
+- **FTDX10**, **FT-710** and **IC-7300**: one USB cable carries both control and audio. The FT-710 shows two COM ports: pick the **Enhanced** one.
 - **FT-891**: its USB port carries control only, so receive and transmit audio need a separate audio interface on the rear DATA jack.
 
 ### Connecting over the network (Raspberry Pi)
@@ -186,7 +186,7 @@ Facebook doesn't allow apps to post to personal profiles or groups, which is why
 
 ## Status
 
-SquelchBox is in regular use on a Yaesu FTDX10 under Windows 11. FT-891 and IC-7300 support was written from the manufacturers' manuals and tested against simulated radios, but **not yet on a real radio**. The Mac version has been used on the air with an FTDX10 through the Raspberry Pi connection. The Raspberry Pi network connection was tested with an FTDX10 on a Pi 3B (control, receive audio, reconnecting and transmit audio reaching the radio). It has also been used to receive and transmit on the air from a Mac.
+SquelchBox is in regular use on a Yaesu FTDX10 under Windows 11. FT-710, FT-891 and IC-7300 support was written from the manufacturers' manuals and tested against simulated radios, but **not yet on a real radio**. The Mac version has been used on the air with an FTDX10 through the Raspberry Pi connection. The Raspberry Pi network connection was tested with an FTDX10 on a Pi 3B (control, receive audio, reconnecting and transmit audio reaching the radio). It has also been used to receive and transmit on the air from a Mac.
 
 ## Licence
 
