@@ -31,7 +31,7 @@ SquelchBox runs your radio from the computer over its USB cable, or over your ho
 **Scope and waterfall**
 - Live spectrum and waterfall of the received audio, laid out around the dial frequency and fitted to the receive filter.
 - Colour themes, including S-meter themes where a colour always means the same signal strength.
-- **Squelch in the app** (Settings → Radio): keeps the scope and waterfall live while squelched. The SQL slider draws a squelch line on the scope (amber = closed, green = open) and the app mutes Listen until a signal crosses it. The radio’s own squelch is held open, so turn its speaker down.
+- **Squelch in the app** (the **APP** button beside the SQL slider, or Settings → Radio): keeps the scope and waterfall live while squelched. The SQL slider draws a squelch line on the scope (amber = closed, green = open) and the app mutes Listen until a signal crosses it. The radio’s own squelch is held open, so turn its speaker down.
 
 **Receive audio**
 - Noise reduction, low / high cut, automatic and manual notch, 5-band EQ and AGC, with presets for SSB, AM, FM, CW and data.
@@ -107,7 +107,9 @@ Instead of plugging the radio into your computer, you can plug it into a **Raspb
    Without the one-liner: download `squelchbox-pi-armv7.tar.gz` (32-bit Raspberry Pi OS) or `squelchbox-pi-arm64.tar.gz` (64-bit: `uname -m` says `aarch64`) from the Releases page, copy it to the Pi, then run `tar xzf squelchbox-pi-*.tar.gz && cd squelchbox-pi-*/ && sudo sh install.sh`.
 2. **In SquelchBox:** open **Settings ⚙ → Radio → Connection**, choose **Network**, enter the Pi's address (for example `10.1.2.165`) and the pairing code. Press **Test**, then **Connect**. The top bar shows `Pi 10.1.2.165 connected`, and the audio input and TX audio output switch to **Network (SquelchBox Pi)** by themselves.
 
-If the Pi's address changes, type the new one and press Connect again. A DHCP reservation in your router keeps the address fixed. If the network drops while you're transmitting, the Pi unkeys the radio within 3 seconds. Use this on your home network only: don't open port 7355 to the internet. To reach home from elsewhere, use a VPN.
+If the Pi's address changes, type the new one and press Connect again. A DHCP reservation in your router keeps the address fixed. If the network drops while you're transmitting, the Pi unkeys the radio within 3 seconds.
+
+One SquelchBox at a time can use the Pi. If you open SquelchBox on a second computer, it takes over, and the first one stops and shows *in use by the SquelchBox at …; press Connect to take it back*. To update the Pi software, run the install line again. Use this on your home network only: don't open port 7355 to the internet. To reach home from elsewhere, use a VPN.
 
 ### Other files on the Releases page
 
