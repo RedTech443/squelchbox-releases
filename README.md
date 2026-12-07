@@ -9,11 +9,13 @@ Yaesu FTDX10 · Yaesu FT-891 · Icom IC-7300 / IC-7300 MK2</p>
   <a href="https://github.com/RedTech443/squelchbox-releases/releases/latest/download/SquelchBox-Setup.exe"><b>⬇ Download for Windows</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/RedTech443/squelchbox-releases/releases/latest/download/SquelchBox-macos-arm64.dmg"><b>⬇ Download for Mac (Apple Silicon)</b></a>
+  &nbsp;·&nbsp;
+  <a href="#connecting-over-the-network-raspberry-pi"><b>🍓 Raspberry Pi (radio over the network)</b></a>
 </p>
 
 <p align="center"><img src="img/dashboard.png" width="900" alt="SquelchBox main screen"></p>
 
-SquelchBox runs your radio from the computer over its USB cable: tuning, meters, a live scope and waterfall, recording, and transmitting with a PC headset. It's also a full net-control station, with a check-in log, a database of everyone who's checked in, and a stream mode made for broadcasting the net live. Squelch the duck is the mascot.
+SquelchBox runs your radio from the computer over its USB cable, or over your home network with the radio plugged into a Raspberry Pi: tuning, meters, a live scope and waterfall, recording, and transmitting with a PC headset. It's also a full net-control station, with a check-in log, a database of everyone who's checked in, and a stream mode made for broadcasting the net live. Squelch the duck is the mascot.
 
 ## What it does
 
@@ -94,7 +96,7 @@ Plug the radio into the computer with a USB cable and start SquelchBox. It finds
 
 ### Connecting over the network (Raspberry Pi)
 
-Instead of plugging the radio into your computer, you can plug it into a **Raspberry Pi** (Pi 3 or newer, Raspberry Pi OS) and SquelchBox, on Windows or Mac, reaches it over your home network.
+Instead of plugging the radio into your computer, you can plug it into a **Raspberry Pi** (Pi 3, 4, 5, Zero 2 or Pi 2 v1.2, with Raspberry Pi OS) and SquelchBox, on Windows or Mac, reaches it over your home network.
 
 1. **On the Pi**, open a terminal (or SSH in) and run this one line:
    ```sh
@@ -169,7 +171,7 @@ Facebook doesn't allow apps to post to personal profiles or groups, which is why
 
 ## Status
 
-SquelchBox is in regular use on a Yaesu FTDX10 under Windows 11. FT-891 and IC-7300 support was written from the manufacturers' manuals and tested against simulated radios, but **not yet on a real radio**. The Mac version builds and starts but hasn't had real use on a radio yet. The Raspberry Pi network connection was tested with an FTDX10 on a Pi 3B (control, receive audio, reconnecting and transmit audio reaching the radio). Transmitting over the air through the Pi hasn't been tried yet, so do your first test into a dummy load or at low power.
+SquelchBox is in regular use on a Yaesu FTDX10 under Windows 11. FT-891 and IC-7300 support was written from the manufacturers' manuals and tested against simulated radios, but **not yet on a real radio**. The Mac version has been used on the air with an FTDX10 through the Raspberry Pi connection. The Raspberry Pi network connection was tested with an FTDX10 on a Pi 3B (control, receive audio, reconnecting and transmit audio reaching the radio). It has also been used to receive and transmit on the air from a Mac.
 
 ## Licence
 
