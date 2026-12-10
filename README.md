@@ -27,6 +27,7 @@ SquelchBox runs your radio from the computer over its USB cable, or over your ho
 - **11 m channel selector** under the frequency: scroll it, use the arrows, or click and type a channel (1–40 plus the alpha channels 3A, 7A, 11A, 15A and 19A).
 - Finds your radio automatically (radio type, port and speed).
 - **Network connection:** plug the radio into a Raspberry Pi and run it from anywhere in the house, like Yaesu's LAN remote. Controls, receive audio and transmit audio all go over your network.
+- **Share the radio through FLRIG:** if you use FLRIG with WSJT-X, GridTracker, Log4OM and so on, SquelchBox can join in through FLRIG instead of taking the COM port, so all of them work at the same time.
 - Backs up the radio's memories and menu settings to a file.
 
 **Scope and waterfall**
@@ -64,6 +65,8 @@ SquelchBox runs your radio from the computer over its USB cable, or over your ho
 
 **Themes**
 - SquelchBox (blue), **AM Radio Roundup**, Night (red, easy on the eyes) and Green screen.
+- **Radio screen**: with an FTDX10, FT-710, FT-891 or IC-7300 connected, the middle of the window looks like the radio's own display, and its buttons and FUNC menu work. FTDX10 owners also get the SQ9PD mod layout and a *Console* look for the whole window.
+- **Visualizer**: full-screen artwork with a glowing audio bar that moves with what you're receiving (flat when the band is quiet), plus the frequency and S-meter. Six bar styles, dark or light, 101 built-in pictures (street art, Aztec / Mexican / tribal, abandoned places) or your own. The gear on the right edge slides out the radio controls, TX, audio and settings.
 - Your own call-sign text or header image and logo, and a switch to show or hide the radio type (e.g. FTDX10) in the top bar.
 
 **Updates and logs**
@@ -114,6 +117,16 @@ Instead of plugging the radio into your computer, you can plug it into a **Raspb
 If the Pi's address changes, type the new one and press Connect again. A DHCP reservation in your router keeps the address fixed. If the network drops while you're transmitting, the Pi unkeys the radio within 3 seconds.
 
 One SquelchBox at a time can use the Pi. If you open SquelchBox on a second computer, it takes over, and the first one stops and shows *in use by the SquelchBox at …; press Connect to take it back*. To update the Pi software, run the install line again. Use this on your home network only: don't open port 7355 to the internet. To reach home from elsewhere, use a VPN.
+
+### Sharing the radio with WSJT-X, logging programs and others (FLRIG)
+
+Only one program can open the radio's COM port. If you already run **FLRIG** so that WSJT-X, GridTracker, Log4OM and others can share the radio, SquelchBox can go through FLRIG too:
+
+1. Start FLRIG as usual (connected to the radio).
+2. In SquelchBox, open **Settings ⚙ → Radio → Connection**, choose **FLRIG**, leave the address `127.0.0.1` and port `12345` (FLRIG's defaults), press **Test**, then **Connect**. The top bar shows `FLRIG connected`.
+3. Pick the radio's USB audio under the scope as usual: audio doesn't go through FLRIG.
+
+Everything on the main screen works through FLRIG. The meters update a little slower than on a direct USB connection, so SquelchBox leaves FLRIG time for its other programs. SquelchBox only unkeys a transmission it started itself, so it never cuts off WSJT-X. Yaesu radios only for now. To go back, choose **USB** under Connection.
 
 ### Other files on the Releases page
 
