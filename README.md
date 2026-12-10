@@ -13,9 +13,13 @@ Yaesu FTDX10 · Yaesu FT-710 · Yaesu FT-891 · Icom IC-7300 / IC-7300 MK2</p>
   <a href="#connecting-over-the-network-raspberry-pi"><b>🍓 Raspberry Pi (radio over the network)</b></a>
 </p>
 
-<p align="center"><img src="img/dashboard.png" width="900" alt="SquelchBox main screen"></p>
+<p align="center"><img src="img/dashboard.png" width="900" alt="SquelchBox Console screen"></p>
 
 SquelchBox runs your radio from the computer over its USB cable, or over your home network with the radio plugged into a Raspberry Pi: tuning, meters, a live scope and waterfall, recording, and transmitting with a PC headset. It's also a full net-control station, with a check-in log, a database of everyone who's checked in, and a stream mode made for broadcasting the net live. Squelch the duck is the mascot.
+
+It has two screens: the **Console** (above), with every control, meter and the waterfall, and **Gallery** (below), full-screen artwork with a glowing audio bar that dances to whatever you're receiving.
+
+<p align="center"><img src="img/gallery.png" width="900" alt="SquelchBox Gallery screen: street-art picture with a green spectrum bar moving to the received audio"></p>
 
 ## What it does
 
@@ -25,7 +29,7 @@ SquelchBox runs your radio from the computer over its USB cable, or over your ho
 - **RF power**: see and set the transmit power (5–100 W) with the **PWR** slider under *Transmit* on the main screen.
 - Analog S-meter and modulation meter, plus PO, SWR, ALC and VDD while transmitting. Switch the meter between S, COMP, ALC, PO, SWR, VDD and ID.
 - **11 m channel selector** under the frequency: scroll it, use the arrows, or click and type a channel (1–40 plus the alpha channels 3A, 7A, 11A, 15A and 19A).
-- Finds your radio automatically (radio type, port and speed).
+- Finds your radio automatically (radio type, port and speed). It connects when you press **Connect** (or by itself at start-up if you tick that in Settings → Radio), and the scope and waterfall start as soon as the radio is connected.
 - **Network connection:** plug the radio into a Raspberry Pi and run it from anywhere in the house, like Yaesu's LAN remote. Controls, receive audio and transmit audio all go over your network.
 - **Share the radio through FLRIG:** if you use FLRIG with WSJT-X, GridTracker, Log4OM and so on, SquelchBox can join in through FLRIG instead of taking the COM port, so all of them work at the same time.
 - Backs up the radio's memories and menu settings to a file.
@@ -38,10 +42,13 @@ SquelchBox runs your radio from the computer over its USB cable, or over your ho
 
 **Receive audio**
 - Noise reduction, low / high cut, automatic and manual notch, 5-band EQ and AGC, with presets for SSB, AM, FM, CW and data.
+- Choose where you hear the radio (the **Output** picker under the audio input): speakers, headset or any other output.
 
 **Transmit from the PC**
 - Use a PC headset or microphone, with an 8-band EQ, compressor, low / high cut and a mic test that doesn't transmit.
 - Push-to-talk (hold, or click on / click off) with a time-out timer, and **VOX** with sensitivity, hang time and anti-clip.
+- **Space bar push-to-talk**: hold the space bar anywhere in the window (not while typing in a box). It can be turned off on the TX tab.
+- **Mic playback output**: hear yourself and the mic test on a different output from the radio, for example a headset.
 - Switches the radio's transmit audio to USB while the app is in use and puts it back afterwards.
 - Transmit limits: by default only the US amateur bands are allowed.
 
@@ -63,10 +70,17 @@ SquelchBox runs your radio from the computer over its USB cable, or over your ho
 - Squelch stands in front of the waterfall and his eyes follow the mouse (switchable).
 - An **ON THE AIR** light while transmitting, and full-screen or 1080p window buttons.
 
+**Gallery**
+- Full-screen artwork with a glowing audio bar that moves with what you're receiving (flat when the band is quiet), plus the frequency, mode, band or CB channel, and S-meter.
+- Six bar styles (neon lines, glow mountains, rainbow EQ blocks, classic spectrum, silk wave, dot matrix), dark or light, art dimming and an automatic picture change.
+- 101 built-in pictures (street art, Aztec / Mexican / tribal, abandoned places) or your own.
+- ▲ ▼ buttons (or scroll over the frequency) step one CB channel at a time, and a **HOLD TO TALK** button sits bottom right.
+- The gear on the right edge slides out Connect / audio / Listen, your real radio controls, TX and audio, and all settings.
+- Made to run smoothly on any computer, with no graphics card needed.
+
 **Themes**
-- SquelchBox (blue), **AM Radio Roundup**, Night (red, easy on the eyes) and Green screen.
-- **Radio screen**: with an FTDX10, FT-710, FT-891 or IC-7300 connected, the middle of the window looks like the radio's own display, and its buttons and FUNC menu work. FTDX10 owners also get the SQ9PD mod layout and a *Console* look for the whole window.
-- **Visualizer**: full-screen artwork with a glowing audio bar that moves with what you're receiving (flat when the band is quiet), plus the frequency and S-meter. Six bar styles, dark or light, 101 built-in pictures (street art, Aztec / Mexican / tribal, abandoned places) or your own. The gear on the right edge slides out the radio controls, TX, audio and settings.
+- Console: SquelchBox blue, Night (red, easy on the eyes) and Green screen, plus **AM Radio Roundup**.
+- **Radio screen**: with an FTDX10, FT-710, FT-891 or IC-7300 connected, the middle of the window looks like the radio's own display, and its buttons and FUNC menu work. FTDX10 owners also get the SQ9PD mod layout and a *Full radio* look for the whole window.
 - Your own call-sign text or header image and logo, and a switch to show or hide the radio type (e.g. FTDX10) in the top bar.
 
 **Updates and logs**
@@ -134,16 +148,33 @@ Everything on the main screen works through FLRIG. The meters update a little sl
 
 ## How to use
 
-### The main screen: radio controls
+### The Console: radio controls
 
-<p align="center"><img src="img/guide-controls.png" width="1000" alt="Main screen with the radio controls labelled"></p>
+<p align="center"><img src="img/guide-controls.png" width="1000" alt="Console screen with the radio controls labelled"></p>
 
-1. **Connect.** SquelchBox connects to the radio when it starts. If it doesn't, pick the port and speed at the top and click **Connect**. **Release** frees the port so another program can use the radio.
+1. **Connect.** Pick the port (or FLRIG, or your Pi) at the top and click **Connect**. The scope and waterfall start once the radio is connected; click **Listen** to hear it. To connect automatically every time, tick *Connect to the radio when SquelchBox starts* in Settings → Radio. **Release** frees the port so another program can use the radio.
 2. **Tune.** Scroll the mouse wheel over any digit of the frequency, type a frequency in **Tune** (`14.074` or `7074`), use the band and memory arrows, or double-click the waterfall.
 3. **Change channel on 11 m.** Hover over the channel under the frequency and scroll, click the small arrows, or click it and type a channel (`26`, `7A`, `CH 34`), then press Enter.
 4. **Choose the meter.** The small buttons under the S-meter switch it between S, COMP, ALC, PO, SWR, VDD and ID.
 5. **Set up the receiver.** Mode buttons, AF / RF / squelch sliders and NB, DNR, NAR, ATT, IPO and AGC are on the left. The **APP** button beside SQL switches between squelch in the app (the default) and the radio's own squelch; see below. **PWR** under *Transmit* shows and sets the radio's RF power (5–100 W).
-6. **Settings (gear).** Theme, radio type, Squelch on or off (and whether his eyes follow the mouse), showing the radio type in the top bar, transmit limits, updates and logs.
+6. **Settings (gear).** Theme (Console colours, AM Radio Roundup or Gallery), radio type, Squelch on or off (and whether his eyes follow the mouse), showing the radio type in the top bar, transmit limits, updates and logs.
+7. **CAT tab** (top left): send your own CAT commands to the radio and read the log. Transmit and memory or menu writes are blocked there.
+
+### Gallery
+
+<p align="center"><img src="img/guide-gallery.png" width="1000" alt="Gallery screen with the slide-out panel open, its parts labelled"></p>
+
+1. **Open it** from Settings → App theme → **Gallery**. SquelchBox opens on the Console again next time, unless you tick *Open in Gallery when SquelchBox starts* (gear → Display).
+2. **The audio bar** follows the radio's receive audio, the same audio as the scope. If it says *No receive audio yet*, press **Start audio** (or **Connect** if the radio isn't connected).
+3. **Tune** with the ▲ ▼ buttons under the frequency, or scroll over the frequency. On 11 m they step one channel at a time (19 → 20 → 21), elsewhere by your tuning step.
+4. **Talk** with **HOLD TO TALK** (bottom right) or the space bar. The same transmit limits and time-out apply as on the Console.
+5. **The gear** on the right edge slides out:
+   - **Connect, Start audio and Listen**.
+   - **Radio**: your real mode, tune, receiver and power controls.
+   - **TX & audio**: push-to-talk, mic, RX audio and recording.
+   - **Display**: bar style, dark or light, art dimming, picture change, and whether to show the radio type and CB channel.
+   - **Artwork**: pick a picture, or **Add your own** (right-click one of yours to remove it).
+   - **All settings**, and **Back to Console**.
 
 ### Squelch and the scope
 
@@ -158,11 +189,11 @@ Everything on the main screen works through FLRIG. The meters update a little sl
 
 <p align="center"><img src="img/guide-audio.png" width="1000" alt="Main screen with the audio and transmit controls labelled"></p>
 
-1. **Hear the radio.** Under the scope, pick the radio's USB audio (on the FTDX10 it's *USB AUDIO CODEC*) and click **Listen**. **Restart** restarts the scope if it ever stalls.
+1. **Hear the radio.** Under the scope, pick the radio's USB audio (on the FTDX10 it's *USB AUDIO CODEC*) and click **Listen**. The **Output** picker below it chooses where you hear it. **Restart** restarts the scope if it ever stalls.
 2. **Clean up receive audio** on the **RX Audio** tab: noise reduction, low / high cut, notch, a 5-band EQ and AGC, with presets for each mode.
 3. **Set up your microphone** on the **TX** tab: choose the mic and gain, then shape your audio with the **TX audio EQ** (8 bands, compressor, low / high cut and presets).
-4. **Check how you sound** with **Hold to test mic**. It records and plays back what you would send, without keying the radio.
-5. **Transmit.** Hold **Hold to talk** (or tick *Click on / click off*), or turn on **VOX** and set its sensitivity and hang time. The time-out stops a stuck transmission. SquelchBox only transmits inside the allowed bands.
+4. **Check how you sound** with **Hold to test mic**. It records and plays back what you would send, without keying the radio. **Mic playback** (under *Monitor & routing*) chooses where the mic test and *Hear yourself* play, for example a headset.
+5. **Transmit.** Hold **Hold to talk** or the **space bar** (or tick *Click on / click off* to tap on and off), or turn on **VOX** and set its sensitivity and hang time. The time-out stops a stuck transmission. SquelchBox only transmits inside the allowed bands. Untick *Space bar* if you'd rather the space bar didn't transmit.
 6. **Record** what you hear with **● REC**, and send a recording over the air from the **Record** tab (see below).
 
 ### Recording, and playing a recording on the air
@@ -181,12 +212,12 @@ Everything on the main screen works through FLRIG. The meters update a little sl
 1. Click **Stream** in the top bar (or press **F9**) to switch to the broadcast screen. Capture the window in OBS for Facebook Live or similar.
 2. **Check people in** by typing a handle in the box at the bottom right and pressing Enter. First-timers are flagged, and returning people are welcomed with their name and location. Drag names on the board to reorder them.
 3. **Click a name** on the board to show it in the **NOW TALKING** banner; press Esc to clear it.
-4. The frequency, 11 m channel and meter buttons work the same as on the main screen, so you can change channel or meter view on air.
+4. The frequency, 11 m channel and meter buttons work the same as on the Console, so you can change channel or meter view on air.
 5. To leave, move the mouse to the **top-right corner** and click **Exit stream mode** (or press **F9**). The same corner has **Full screen** and a **1080p window** button for a clean capture.
 
 ### Net log, and sharing the check-ins on Facebook
 
-Switch to the **AM Radio Roundup** theme (Settings → App theme) to get the **Net Log** and **People** tabs on the left of the main screen: tonight's check-ins, past nets by date, CSV import and export, and each person's history. Every net is also saved as a CSV file.
+Switch to the **AM Radio Roundup** theme (Settings → App theme) to get the **Net Log** and **People** tabs on the left of the Console: tonight's check-ins, past nets by date, CSV import and export, and each person's history. Every net is also saved as a CSV file.
 
 <p align="center"><img src="img/guide-facebook.png" width="1000" alt="Sharing a net's check-ins on Facebook, with its parts labelled"></p>
 
@@ -199,7 +230,7 @@ Facebook doesn't allow apps to post to personal profiles or groups, which is why
 
 ## Status
 
-SquelchBox is in regular use on a Yaesu FTDX10 under Windows 11. FT-710, FT-891 and IC-7300 support was written from the manufacturers' manuals and tested against simulated radios, but **not yet on a real radio**. The Mac version has been used on the air with an FTDX10 through the Raspberry Pi connection. The Raspberry Pi network connection was tested with an FTDX10 on a Pi 3B (control, receive audio, reconnecting and transmit audio reaching the radio). It has also been used to receive and transmit on the air from a Mac.
+SquelchBox is in regular use on a Yaesu FTDX10 under Windows 11. FT-710, FT-891 and IC-7300 support was written from the manufacturers' manuals and tested against simulated radios, but **not yet on a real radio**. The Mac version has been used on the air with an FTDX10 through the Raspberry Pi connection. The Raspberry Pi network connection was tested with an FTDX10 on a Pi 3B (control, receive audio, reconnecting and transmit audio reaching the radio). It has also been used to receive and transmit on the air from a Mac. Gallery was checked live on an FTDX10: all six bar styles run at a steady 60 frames a second.
 
 ## Licence
 
