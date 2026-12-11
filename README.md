@@ -26,7 +26,7 @@ It has two screens: the **Console** (above), with every control, meter and the w
 **Radio control**
 - Big frequency display: scroll a digit to tune, or double-click the waterfall.
 - Mode, band and memory buttons, AF / RF / squelch, NB, DNR, NAR, ATT, IPO and AGC.
-- **RF power**: see and set the transmit power (5–100 W) with the **PWR** slider under *Transmit* on the main screen.
+- **RF power**: see and set the transmit power (5–100 W) with the **PWR** slider under *Transmit* on the Console, and the radio's own **MIC** gain with the slider below it.
 - Analog S-meter and modulation meter, plus PO, SWR, ALC and VDD while transmitting. Switch the meter between S, COMP, ALC, PO, SWR, VDD and ID.
 - **11 m channel selector** under the frequency: scroll it, use the arrows, or click and type a channel (1–40 plus the alpha channels 3A, 7A, 11A, 15A and 19A).
 - Finds your radio automatically (radio type, port and speed). It connects when you press **Connect** (or by itself at start-up if you tick that in Settings → Radio), and the scope and waterfall start as soon as the radio is connected.
@@ -43,6 +43,7 @@ It has two screens: the **Console** (above), with every control, meter and the w
 **Receive audio**
 - Noise reduction, low / high cut, automatic and manual notch, 5-band EQ and AGC, with presets for SSB, AM, FM, CW and data.
 - Choose where you hear the radio (the **Output** picker under the audio input): speakers, headset or any other output.
+- **Mute** (beside *Listen*, and in Gallery's slide-out): one click silences both the radio's own speaker and Listen on the computer, and the button turns red. Click it again to put both back. Works with every radio SquelchBox drives.
 
 **Transmit from the PC**
 - Use a PC headset or microphone, with an 8-band EQ, compressor, low / high cut and a mic test that doesn't transmit.
@@ -82,9 +83,11 @@ It has two screens: the **Console** (above), with every control, meter and the w
 - Console: SquelchBox blue, Night (red, easy on the eyes) and Green screen, plus **AM Radio Roundup**.
 - **Radio screen**: with an FTDX10, FT-710, FT-891 or IC-7300 connected, the middle of the window looks like the radio's own display, and its buttons and FUNC menu work. FTDX10 owners also get the SQ9PD mod layout and a *Full radio* look for the whole window.
 - Your own call-sign text or header image and logo, and a switch to show or hide the radio type (e.g. FTDX10) in the top bar.
+- **Theme packs**: Settings → App theme → **Import theme…** adds a theme someone shared (a `.sbtheme` file): its colours, waterfall colours, pictures and its own Gallery showcase. **Export…** saves one to share.
+- **Display size**: Ctrl + / Ctrl − / Ctrl 0 (or Ctrl + mouse wheel) makes everything bigger or smaller. The window also fits high-resolution screens with Windows scaling.
 
 **Updates and logs**
-- Updates itself from this page (Settings → Updates), checking every download against its checksum.
+- Updates itself from this page, checking every download against its checksum. When a new version is out, a gold **Update available** button appears at the top right (and in Gallery's slide-out). It opens the **About** window: the version you have, the new version and what's new in it, and **Download and update now**. Click the version number at any time to open About and check.
 - A new log every time it starts (the last 10 are kept), with optional detailed logging of every radio command for tracking down problems.
 
 ## Install
