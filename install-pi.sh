@@ -1,6 +1,7 @@
 #!/bin/sh
 # SquelchBox Pi: one-line install or update on a Raspberry Pi (Raspberry Pi OS, Pi 2 v1.2 / 3 / 4 / 5 / Zero 2):
 #   curl -fsSL https://raw.githubusercontent.com/RedTech443/squelchbox-releases/main/install-pi.sh | sudo sh
+# The app's Update Pi button runs this same script (as /usr/local/sbin/squelchbox-pi-update <user>).
 # Downloads the latest SquelchBox Pi from the Releases page, checks its checksum, installs the
 # service and prints the pairing code. Running it again updates it (settings and code are kept).
 set -e
@@ -25,7 +26,7 @@ curl -fsSL -o "$T/SHA256SUMS.txt" "$BASE/SHA256SUMS.txt"
 (cd "$T" && grep " $F\$" SHA256SUMS.txt | sha256sum -c --quiet -) || { echo "Checksum check failed: not installing."; exit 1; }
 tar xzf "$T/$F" -C "$T"
 cd "$T/squelchbox-pi-$ARCH"
-sh install.sh "${SUDO_USER:-root}"
+sh install.sh "${1:-${SUDO_USER:-root}}"
 IP=$(hostname -I 2>/dev/null | awk '{print $1}')
 echo
-echo "Done. In SquelchBox: Settings -> Radio -> Connection: Network, address ${IP:-<this Pi's address>}, port 7355, and the pairing code above."
+echo "Done. In SquelchBox: Settings -> Radio -> Connection: Network, address ${IP:-<the address of this Pi>}, port 7355, and the pairing code above."
