@@ -3,7 +3,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/RedTech443/squelchbox-releases/main/install-pi.sh | sudo sh
 # The app's Update Pi button runs this same script (as /usr/local/sbin/squelchbox-pi-update <user>).
 # Downloads the latest SquelchBox Pi from the Releases page, checks its checksum, installs the
-# service. Running it again updates it (settings are kept).
+# service and prints the pairing code. Running it again updates it (settings and code are kept).
 set -e
 REPO="RedTech443/squelchbox-releases"
 BASE="https://github.com/$REPO/releases/latest/download"
@@ -29,4 +29,4 @@ cd "$T/squelchbox-pi-$ARCH"
 sh install.sh "${1:-${SUDO_USER:-root}}"
 IP=$(hostname -I 2>/dev/null | awk '{print $1}')
 echo
-echo "Done. In SquelchBox: Settings -> Radio -> Connection: Network, address ${IP:-<the address of this Pi>}, port 7355 (or press Find there)."
+echo "Done. In SquelchBox: Settings -> Radio -> Connection: Network, address ${IP:-<the address of this Pi>}, port 7355, and the pairing code above."
