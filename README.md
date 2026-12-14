@@ -1,4 +1,4 @@
-<p align="center"><img src="img/squelchbox-icon.png" width="128" alt="Squelch the duck"></p>
+<p align="center"><img src="img/squelchbox-icon.png" width="128" alt="SquelchBox icon"></p>
 
 <h1 align="center">SquelchBox</h1>
 
@@ -15,7 +15,7 @@ Yaesu FTDX10 · Yaesu FT-710 · Yaesu FT-891 · Icom IC-7300 / IC-7300 MK2</p>
 
 <p align="center"><img src="img/dashboard.png" width="900" alt="SquelchBox Console screen"></p>
 
-SquelchBox runs your radio from the computer over its USB cable, or over your home network with the radio plugged into a Raspberry Pi: tuning, meters, a live scope and waterfall, recording, and transmitting with a PC headset. It's also a full net-control station, with a check-in log, a database of everyone who's checked in, and a stream mode made for broadcasting the net live. Squelch the duck is the mascot.
+SquelchBox runs your radio from the computer over its USB cable, or over your home network with the radio plugged into a Raspberry Pi: tuning, meters, a live scope and waterfall, recording, and transmitting with a PC headset. It's also a full net-control station, with a check-in log, a database of everyone who's checked in, and a stream mode made for broadcasting the net live. Squelch the duck is the mascot: he's the app's icon, and you can put him in front of the waterfall in stream mode (Settings → Look; off unless you turn him on).
 
 It has two screens: the **Console** (above), with every control, meter and the waterfall, and **Gallery** (below), full-screen artwork with a glowing audio bar that dances to whatever you're receiving.
 
@@ -59,7 +59,7 @@ It has two screens: the **Console** (above), with every control, meter and the w
 - **Space bar push-to-talk**: hold the space bar anywhere in the window (not while typing in a box). It can be turned off on the TX tab.
 - **Mic playback output**: hear yourself and the mic test on a different output from the radio, for example a headset.
 - Switches the radio's transmit audio to USB when the app transmits, and back to the radio's own mic 2 seconds after it stops, so the radio's PTT and hand mic work as normal in between. To keep the radio on PC audio (for example to send PC audio with the radio's own PTT or a foot switch), press **Use PC audio**, or tick *Send PC audio whenever the radio transmits*, on the TX tab.
-- Transmit limits: by default only the US amateur bands are allowed.
+- Transmit limits: by default only the US amateur bands (160–6 m) are allowed. See [Bands, 11 m and your responsibility](#bands-11-m-and-your-responsibility).
 
 **Chat**
 - The **💬 Chat** button opens the net ops' Discord channel inside SquelchBox, so you can talk to the other operators during a net. Set your chat name in Settings → Chat.
@@ -101,6 +101,20 @@ It has two screens: the **Console** (above), with every control, meter and the w
 **Updates and logs**
 - Updates itself from this page, checking every download against its checksum. It looks for a new version every 30 minutes and whenever you come back to the window. When one is out, a glowing gold **Update available** button appears at the top right (and in Gallery's slide-out). It opens the **About** window: the version you have, the new version and what's new in it, and **Download and update now**. Click the version number at any time to open About and check.
 - A new log every time it starts (the last 10 are kept), with optional detailed logging of every radio command for tracking down problems.
+
+## Bands, 11 m and your responsibility
+
+SquelchBox is made for amateur radio operators. It works on every HF band the radio covers, 160 m through 10 m (and 6 m on radios that have it), in SSB, CW, AM, FM and data modes. The screenshots show a 20 m SSB net on 14.250 MHz with made-up call signs.
+
+Out of the box it only transmits inside the US amateur bands. **Settings ⚙ → Transmit → Allow transmit on all frequencies** removes that limit, and SquelchBox will then transmit anywhere the radio itself allows, **including 11 m (CB) and other frequencies outside the amateur bands**. The 11 m channel selector is there for listening and for operators who are allowed to use it.
+
+**You alone are responsible for what you transmit.** An amateur licence doesn't cover 11 m or other non-amateur frequencies, and many amateur radios aren't certified for those services, so transmitting there can be illegal where you live. Check your licence, your country's rules, the band plan and the power limits before you key up. SquelchBox and its author accept no responsibility for how it's used.
+
+## Waterfall from the FTDX10's ACC socket: credit to SP3RL
+
+The Yaesu FTDX10 and FTDX101 don't send their band scope over the USB cable; only control and audio go there. The scope picture comes out of the rear 13-pin **ACC** socket, in an encoded form a computer can't read by itself (it's what Yaesu's SCU-LAN10 network box uses). That's why SquelchBox's waterfall on an FTDX10 normally comes from the receive audio (about 3 kHz wide) unless an SCU-LAN10 is connected.
+
+**SP3RL**, author of *DX10 Console*, worked out how to read that signal with a small ESP32-S3 board and a 13-pin ACC cable, and published a free, step-by-step guide with the wiring, the firmware and a one-click flashing tool: [Radio waterfall in DX10 Console (ESP32, ACC 13-pin cable, firmware)](https://dx10console.pl/wodospad.html) (Polish, with an English version from the language menu). It's careful work that deserves the credit. If you build one, follow that guide closely, especially its safety section: one pin on the ACC socket carries 13.8 V and will destroy the board if it's connected. SquelchBox doesn't read that bridge yet.
 
 ## Install
 
@@ -237,7 +251,6 @@ Everything on the main screen works through FLRIG. The meters update a little sl
 
 Switch to the **AM Radio Roundup** theme (Settings → App theme) to get the **Net Log** and **People** tabs on the left of the Console: tonight's check-ins, past nets by date, CSV import and export, and each person's history. Every net is also saved as a CSV file.
 
-<p align="center"><img src="img/guide-facebook.png" width="1000" alt="Sharing a net's check-ins on Facebook, with its parts labelled"></p>
 
 1. After the net, click **Post to Facebook** under tonight's list (or open a past net and click **facebook**).
 2. Check the post in the preview. Choose numbering, names and locations (off by default, since the post is public), Drive-by / Web tags and first-timer stars, and change the title or closing line. You can also edit the text directly.
@@ -248,7 +261,7 @@ Facebook doesn't allow apps to post to personal profiles or groups, which is why
 
 ## Status
 
-SquelchBox is in regular use on a Yaesu FTDX10 under Windows 11 and on a Mac (these screenshots are from the Mac, version 1.10.27, with an FTDX10 on a Raspberry Pi). The Icom IC-7300 is now in use on the air too (1.10.36 and 1.10.37 fixed transmit after recordings and handing the radio back to its own mic, both found on an IC-7300). FT-710 and FT-891 support was written from the manufacturers' manuals and tested against simulated radios, but **not yet on a real radio**. The Mac version has been used on the air with an FTDX10 through the Raspberry Pi connection. The Raspberry Pi network connection was tested with an FTDX10 on a Pi 3B (control, receive audio, reconnecting and transmit audio reaching the radio). It has also been used to receive and transmit on the air from a Mac. Gallery was checked live on an FTDX10: all six bar styles run at a steady 60 frames a second.
+SquelchBox is in regular use on a Yaesu FTDX10 under Windows 11 and on a Mac (the screenshots are from version 1.10.42 on Windows, connected to a simulated FTDX10 on a simulated Raspberry Pi, so nothing was transmitted; the call signs are made up). The Icom IC-7300 is now in use on the air too (1.10.36 and 1.10.37 fixed transmit after recordings and handing the radio back to its own mic, both found on an IC-7300). FT-710 and FT-891 support was written from the manufacturers' manuals and tested against simulated radios, but **not yet on a real radio**. The Mac version has been used on the air with an FTDX10 through the Raspberry Pi connection. The Raspberry Pi network connection was tested with an FTDX10 on a Pi 3B (control, receive audio, reconnecting and transmit audio reaching the radio). It has also been used to receive and transmit on the air from a Mac. Gallery was checked live on an FTDX10: all six bar styles run at a steady 60 frames a second.
 
 ## Licence
 

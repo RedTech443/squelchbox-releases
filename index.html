@@ -114,7 +114,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: 
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <img class="duck" src="img/squelchbox-icon.png" alt="Squelch the duck">
+  <img class="duck" src="img/squelchbox-icon.png" alt="SquelchBox icon">
   <h1>SquelchBox</h1>
   <p class="tag">A radio control deck and net-control station for Windows and Mac. Run your radio over USB, or from anywhere in the house through a Raspberry Pi.</p>
   <p class="radios">Yaesu FTDX10 · FT-710 · FT-891 · Icom IC-7300 / IC-7300 MK2</p>
@@ -126,6 +126,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: 
   <div class="ver" id="ver">Free for personal use · updates itself</div>
   <div class="shot"><img src="img/dashboard.png" alt="The SquelchBox Console: frequency, meters, scope and waterfall"></div>
 </div></header>
+
+<section id="gallery-screen"><div class="wrap">
+  <h2>Gallery: your station as wall art</h2>
+  <p class="lead">The second screen fills the window with a picture and a glowing audio bar that moves to whatever you're receiving, with the frequency, mode and band on top. Pick from 151 pictures or add your own; all the radio controls slide out from a tab on the right.</p>
+  <div class="shot"><img src="img/gallery.png" alt="Gallery: a night city skyline with the audio bar moving to a 20 m SSB signal on 14.250 MHz"></div>
+</div></section>
 
 <section id="new"><div class="wrap">
   <h2>Recently added</h2>
@@ -249,9 +255,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: 
 
 <section id="screens"><div class="wrap">
   <h2>Screenshots</h2>
-  <p class="lead">The Console, Gallery and stream mode, with the how-to guides. Click a picture to see it full size.</p>
+  <p class="lead">The Console, Gallery and stream mode, with the how-to guides. They were taken on a simulated FTDX10 on 20 m (14.250 MHz USB), so nothing was transmitted, and every call sign is made up. Click a picture to see it full size.</p>
   <div class="gal">
-    <figure><img src="img/gallery.png" alt="Gallery: artwork with the audio bar" loading="lazy"><figcaption>Gallery: the audio bar dances to what you receive</figcaption></figure>
     <figure><img src="img/stream.png" alt="Stream mode" loading="lazy"><figcaption>Stream mode for broadcasting the net live</figcaption></figure>
     <figure><img src="img/guide-controls.png" alt="Console controls, labelled" loading="lazy"><figcaption>The Console's radio controls</figcaption></figure>
     <figure><img src="img/guide-squelch.png" alt="Squelch line on the scope, labelled" loading="lazy"><figcaption>Squelch in the app keeps the waterfall live</figcaption></figure>
@@ -259,13 +264,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: 
     <figure><img src="img/guide-gallery.png" alt="Gallery slide-out, labelled" loading="lazy"><figcaption>Gallery's slide-out controls</figcaption></figure>
     <figure><img src="img/guide-stream.png" alt="Stream mode, labelled" loading="lazy"><figcaption>Running a net in stream mode</figcaption></figure>
     <figure><img src="img/guide-record.png" alt="Record tab, labelled" loading="lazy"><figcaption>Recording, and sending a recording on the air</figcaption></figure>
-    <figure><img src="img/guide-facebook.png" alt="Sharing check-ins on Facebook, labelled" loading="lazy"><figcaption>Sharing the check-in list on Facebook</figcaption></figure>
   </div>
+</div></section>
+
+<section id="credit"><div class="wrap">
+  <h2>Credit: the FTDX10's ACC-socket waterfall</h2>
+  <p class="lead">The FTDX10 and FTDX101 don't send their band scope over USB: it only comes out of the rear 13-pin ACC socket, in an encoded form (the one Yaesu's SCU-LAN10 uses). <b>SP3RL</b>, author of <i>DX10 Console</i>, worked out how to read it with a small ESP32-S3 board and a 13-pin ACC cable, and published a free step-by-step guide with the wiring, firmware and a one-click flashing tool. That work deserves the credit: <a href="https://dx10console.pl/wodospad.html">Radio waterfall in DX10 Console</a>. If you build one, follow its safety section closely. SquelchBox doesn't read that bridge yet.</p>
 </div></section>
 
 <section><div class="wrap">
   <h2>Operate responsibly</h2>
-  <p class="warn">SquelchBox can key a transmitter. You alone are responsible for operating lawfully, including holding the right licence for every frequency, mode and power level you use. Use it at your own risk.</p>
+  <p class="warn">SquelchBox is for amateur radio operators and works on 160 m through 10 m (and 6 m on radios that have it). Out of the box it only transmits inside the US amateur bands. If you choose <b>Allow transmit on all frequencies</b>, it will transmit anywhere the radio allows, <b>including 11 m (CB)</b> and other frequencies an amateur licence doesn't cover. You alone are responsible for operating lawfully: the right licence or authorization, equipment certified for that service, the band plan and power limits for every frequency, mode and power level you use. Use it at your own risk.</p>
 </div></section>
 
 <footer><div class="wrap">
