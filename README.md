@@ -26,6 +26,7 @@ It has two screens: the **Console** (above), with every control, meter and the w
 **Radio control**
 - Big frequency display: scroll a digit to tune, or double-click the waterfall.
 - Mode, band and memory buttons, AF / RF / squelch, NB, DNR, NAR, ATT, IPO and AGC.
+- **Mouse wheel on every slider**: scroll over any slider in the app (Gallery's too) to nudge it one step at a time.
 - **RF power**: see and set the transmit power (5–100 W) with the **PWR** slider under *Transmit* on the Console, and the radio's own **MIC** gain with the slider below it.
 - Analog S-meter and modulation meter, plus PO, SWR, ALC and VDD while transmitting. Switch the meter between S, COMP, ALC, PO, SWR, VDD and ID.
 - **11 m channel selector** under the frequency: scroll it, use the arrows, or click and type a channel (1–40 plus the alpha channels 3A, 7A, 11A, 15A and 19A). The arrows wrap round: up from 40 goes to 1, down from 1 goes to 40. Click anywhere else and the box closes.
@@ -33,7 +34,7 @@ It has two screens: the **Console** (above), with every control, meter and the w
 - **Right-click** NB, DNR, ATT, IPO or AGC for its level and settings.
 - The S-meter shows the real signal: turning **RF gain** down no longer makes it climb (Settings → Display can switch back to the radio's own reading).
 - Finds your radio automatically (radio type, port and speed). It connects when you press **Connect** (or by itself at start-up if you tick that in Settings → Radio), and the scope and waterfall start as soon as the radio is connected.
-- **Network connection:** plug the radio into a Raspberry Pi and run it from anywhere in the house, like Yaesu's LAN remote. Controls, receive audio and transmit audio all go over your network.
+- **Network connection:** plug the radio into a Raspberry Pi and run it from anywhere in the house, like Yaesu's LAN remote. Controls, receive audio and transmit audio all go over your network. Pick **pi-lan network** at the top of the window and SquelchBox finds the Pi; no pairing code needed.
 - **Share the radio through FLRIG:** if you use FLRIG with WSJT-X, GridTracker, Log4OM and so on, SquelchBox can join in through FLRIG instead of taking the COM port, so all of them work at the same time.
 - Backs up the radio's memories and menu settings to a file.
 - **Being tried out** (written from the manuals, not yet tested on the hardware): Yaesu's **SCU-LAN10** network box as a connection, and an **SDRplay RSP1A** band view that shows the band around the radio's frequency on the waterfall and in Gallery.
@@ -57,7 +58,7 @@ It has two screens: the **Console** (above), with every control, meter and the w
 - Push-to-talk (hold, or click on / click off) with a time-out timer, and **VOX** with sensitivity, hang time and anti-clip.
 - **Space bar push-to-talk**: hold the space bar anywhere in the window (not while typing in a box). It can be turned off on the TX tab.
 - **Mic playback output**: hear yourself and the mic test on a different output from the radio, for example a headset.
-- Switches the radio's transmit audio to USB while the app is in use and puts it back afterwards.
+- Switches the radio's transmit audio to USB when the app transmits, and back to the radio's own mic 2 seconds after it stops, so the radio's PTT and hand mic work as normal in between. To keep the radio on PC audio (for example to send PC audio with the radio's own PTT or a foot switch), press **Use PC audio**, or tick *Send PC audio whenever the radio transmits*, on the TX tab.
 - Transmit limits: by default only the US amateur bands are allowed.
 
 **Chat**
@@ -87,7 +88,7 @@ It has two screens: the **Console** (above), with every control, meter and the w
 - Six bar styles (neon lines, glow mountains, rainbow EQ blocks, classic spectrum, silk wave, dot matrix), dark or light, art dimming and an automatic picture change.
 - 151 built-in pictures (street art, Aztec / Mexican / tribal, abandoned places, and 50 dark city skylines and streets at night) or your own.
 - ▲ ▼ buttons (or scroll over the frequency) step one CB channel at a time, wrapping from 40 to 1, and a **HOLD TO TALK** button sits bottom right.
-- The gear on the right edge slides out Connect / audio / Listen, your real radio controls, TX and audio, and all settings.
+- A small tab on the right edge slides out (hover over it) Connect / audio / Listen, your real radio controls, TX and audio, and all settings.
 - Made to run smoothly on any computer, with no graphics card needed.
 
 **Themes**
@@ -135,23 +136,23 @@ Instead of plugging the radio into your computer, you can plug it into a **Raspb
    ```sh
    curl -fsSL https://raw.githubusercontent.com/RedTech443/squelchbox-releases/main/install-pi.sh | sudo sh
    ```
-   It works out which Pi you have, downloads the latest SquelchBox Pi from the Releases page, checks its checksum, and sets up a service that starts with the Pi and finds the radio and its USB audio. At the end it prints the Pi's address and a **6-digit pairing code**; `sudo squelchbox-pi code` shows the code again. Run the same line again any time to update it (your pairing code is kept).
+   It works out which Pi you have, downloads the latest SquelchBox Pi from the Releases page, checks its checksum, and sets up a service that starts with the Pi and finds the radio and its USB audio. At the end it prints the Pi's address. There's no pairing code to type (since SquelchBox Pi 1.3.1).
 
    Without the one-liner: download `squelchbox-pi-armv7.tar.gz` (32-bit Raspberry Pi OS) or `squelchbox-pi-arm64.tar.gz` (64-bit: `uname -m` says `aarch64`) from the Releases page, copy it to the Pi, then run `tar xzf squelchbox-pi-*.tar.gz && cd squelchbox-pi-*/ && sudo sh install.sh`.
-2. **In SquelchBox:** open **Settings ⚙ → Radio → Connection**, choose **Network**, enter the Pi's address (for example `10.1.2.165`) and the pairing code. Press **Test**, then **Connect**. The top bar shows `Pi 10.1.2.165 connected`, and the audio input and TX audio output switch to **Network (SquelchBox Pi)** by themselves.
+2. **In SquelchBox:** pick **pi-lan network** in the connection list at the top of the window (it's always there). The first time, that opens **Settings ⚙ → Radio** on **Network** and searches your network for the Pi; pick it, or type its address (for example `10.1.2.165`). Press **Test**, then **Connect**. The top bar then shows **Pi-Lan 10.1.2.165**, and the audio input and TX audio output switch to **Network (SquelchBox Pi)** by themselves.
 
 <p align="center"><img src="img/guide-pi.png" width="900" alt="Settings, Radio: connecting to a SquelchBox Pi, with its parts labelled"></p>
 
 If the Pi's address changes, type the new one and press Connect again. A DHCP reservation in your router keeps the address fixed. If the network drops while you're transmitting, the Pi unkeys the radio within 3 seconds.
 
-One SquelchBox at a time can use the Pi. If you open SquelchBox on a second computer, it takes over, and the first one stops and shows *in use by the SquelchBox at …; press Connect to take it back*. To update the Pi software, run the install line again. Use this on your home network only: don't open port 7355 to the internet. To reach home from elsewhere, use a VPN.
+One SquelchBox at a time can use the Pi. If you open SquelchBox on a second computer, it takes over, and the first one stops and shows *in use by the SquelchBox at …; press Connect to take it back*. To update the Pi software, press **Update Pi** in Settings → Radio when SquelchBox offers it, or run the install line again. A Pi set up before SquelchBox Pi 1.3.1 still asks for its old pairing code until it's updated. Use this on your home network only: don't open port 7355 to the internet. To reach home from elsewhere, use a VPN.
 
 ### Sharing the radio with WSJT-X, logging programs and others (FLRIG)
 
 Only one program can open the radio's COM port. If you already run **FLRIG** so that WSJT-X, GridTracker, Log4OM and others can share the radio, SquelchBox can go through FLRIG too:
 
 1. Start FLRIG as usual (connected to the radio).
-2. In SquelchBox, open **Settings ⚙ → Radio → Connection**, choose **FLRIG**, leave the address `127.0.0.1` and port `12345` (FLRIG's defaults), press **Test**, then **Connect**. The top bar shows `FLRIG connected`.
+2. In SquelchBox, pick **FLRIG Local** in the connection list at the top of the window, or open **Settings ⚙ → Radio → Connection** and choose **FLRIG**. Leave the address `127.0.0.1` and port `12345` (FLRIG's defaults; type another computer's address to use FLRIG running there), press **Test**, then **Connect**.
 3. Pick the radio's USB audio under the scope as usual: audio doesn't go through FLRIG.
 
 Everything on the main screen works through FLRIG. The meters update a little slower than on a direct USB connection, so SquelchBox leaves FLRIG time for its other programs. SquelchBox only unkeys a transmission it started itself, so it never cuts off WSJT-X. Yaesu radios only for now. To go back, choose **USB** under Connection.
@@ -166,7 +167,7 @@ Everything on the main screen works through FLRIG. The meters update a little sl
 
 <p align="center"><img src="img/guide-controls.png" width="1000" alt="Console screen with the radio controls labelled"></p>
 
-1. **Connect.** Pick the port (or FLRIG, or your Pi) at the top and click **Connect**. The scope and waterfall start once the radio is connected; click **Listen** to hear it. To connect automatically every time, tick *Connect to the radio when SquelchBox starts* in Settings → Radio. **Release** frees the port so another program can use the radio.
+1. **Connect.** Pick the port (or **FLRIG Local**, or **pi-lan network** for your Pi) at the top and click **Connect**. The scope and waterfall start once the radio is connected; click **Listen** to hear it. To connect automatically every time, tick *Connect to the radio when SquelchBox starts* in Settings → Radio. **Release** frees the port so another program can use the radio.
 2. **Tune.** Scroll the mouse wheel over any digit of the frequency, type a frequency in **Tune** (`14.074` or `7074`), use the band and memory arrows, or double-click the waterfall.
 3. **Change channel on 11 m.** Hover over the channel under the frequency and scroll, click the small arrows, or click it and type a channel (`26`, `7A`, `CH 34`), then press Enter (Esc or a click anywhere else closes the box). Up from channel 40 goes to 1, and down from 1 goes to 40.
 4. **Choose the meter.** The small buttons under the S-meter switch it between S, COMP, ALC, PO, SWR, VDD and ID.
@@ -185,7 +186,7 @@ Everything on the main screen works through FLRIG. The meters update a little sl
 3. **Tune** with the ▲ ▼ buttons under the frequency, or scroll over the frequency. On 11 m they step one channel at a time (19 → 20 → 21, and 40 → 1), elsewhere by your tuning step.
 4. **Move the bar.** Drag the bar line up or down to put it where it suits the picture; double-click it to put it back. *Bar position* under Display does the same. While you transmit from the app, the bar shows your own voice.
 5. **Talk** with **HOLD TO TALK** (bottom right) or the space bar. The same transmit limits and time-out apply as on the Console.
-6. **The gear** on the right edge slides out:
+6. **The tab** on the right edge slides out when you hover over it:
    - **Connect, Start audio and Listen**.
    - **Radio**: your real mode, tune, receiver and power controls.
    - **TX & audio**: push-to-talk, mic, RX audio and recording.
@@ -218,7 +219,7 @@ Everything on the main screen works through FLRIG. The meters update a little sl
 <p align="center"><img src="img/guide-record.png" width="560" alt="Record tab with its parts labelled"></p>
 
 1. **Record what you hear.** Click **● REC** under the scope, or **● Record** on the **Record** tab. Set the longest recording with *Max* (1 second to 5 minutes). Each recording is saved as a WAV file named with the date, time, frequency and mode.
-2. **Play, save or delete** from the list: ▶ plays it on your speakers, **Save as** saves a copy anywhere, ✕ deletes it (click twice).
+2. **Play, save or delete** from the list: ▶ plays it on your speakers, **Save as** saves a copy anywhere, ✕ deletes it (click twice). A white bar under the player shows how far a recording has played, with the elapsed and total time, both here and when it's sent on the air.
 3. **Send a recording over the air** (optional). Tick *Allow sending a recording over the air*, and each recording gets a red **TX ▶** button. Click it twice to send: SquelchBox keys the radio, plays the recording into it instead of your mic (you hear it too) and unkeys when it ends. Click **■ Stop TX** or the PTT button to stop early.
 4. Set **TX level** for recordings; it's separate from your mic gain. Band lock, transmit limits and the TX time-out still apply, and a recording longer than your time-out isn't sent.
 
@@ -247,7 +248,7 @@ Facebook doesn't allow apps to post to personal profiles or groups, which is why
 
 ## Status
 
-SquelchBox is in regular use on a Yaesu FTDX10 under Windows 11 and on a Mac (these screenshots are from the Mac, version 1.10.27, with an FTDX10 on a Raspberry Pi). FT-710, FT-891 and IC-7300 support was written from the manufacturers' manuals and tested against simulated radios, but **not yet on a real radio**. The Mac version has been used on the air with an FTDX10 through the Raspberry Pi connection. The Raspberry Pi network connection was tested with an FTDX10 on a Pi 3B (control, receive audio, reconnecting and transmit audio reaching the radio). It has also been used to receive and transmit on the air from a Mac. Gallery was checked live on an FTDX10: all six bar styles run at a steady 60 frames a second.
+SquelchBox is in regular use on a Yaesu FTDX10 under Windows 11 and on a Mac (these screenshots are from the Mac, version 1.10.27, with an FTDX10 on a Raspberry Pi). The Icom IC-7300 is now in use on the air too (1.10.36 and 1.10.37 fixed transmit after recordings and handing the radio back to its own mic, both found on an IC-7300). FT-710 and FT-891 support was written from the manufacturers' manuals and tested against simulated radios, but **not yet on a real radio**. The Mac version has been used on the air with an FTDX10 through the Raspberry Pi connection. The Raspberry Pi network connection was tested with an FTDX10 on a Pi 3B (control, receive audio, reconnecting and transmit audio reaching the radio). It has also been used to receive and transmit on the air from a Mac. Gallery was checked live on an FTDX10: all six bar styles run at a steady 60 frames a second.
 
 ## Licence
 
