@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SquelchBox: radio control deck and net-control station</title>
+<meta name="description" content="SquelchBox runs your radio from Windows or Mac: tuning, meters, a live scope and waterfall, recording, transmitting with a PC headset, and a full net-control station. Yaesu FTDX10, FT-710, FT-891 and Icom IC-7300.">
+<meta property="og:title" content="SquelchBox">
+<meta property="og:description" content="A radio control deck and net-control station for Windows and Mac.">
+<meta property="og:image" content="https://redtech443.github.io/squelchbox-releases/img/dashboard.png">
+<link rel="icon" href="img/squelchbox-icon.png">
+<style>
+:root {
+  --bg: #0b1220; --bg2: #111a2e; --card: #15213a; --line: #24324f;
+  --ink: #e8eef9; --dim: #9fb0cc; --accent: #4fb3ff; --accent2: #ffc83d; --ok: #43d48a; --warn: #ff8a3d;
+  --r: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+/* top bar */
+nav { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 22px; height: 58px; }
+nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); font-size: 18px; }
+nav .brand img { width: 30px; height: 30px; }
+nav .links { display: flex; gap: 18px; margin-left: auto; font-size: 15px; }
+nav .links a { color: var(--dim); }
+nav .links a:hover { color: var(--ink); text-decoration: none; }
+@media (max-width: 760px) { nav .links { display: none; } }
+
+/* hero */
+.hero { padding: 64px 0 36px; text-align: center; background: radial-gradient(ellipse at top, #1b2c52 0%, var(--bg) 62%); }
+.hero .duck { width: 132px; height: 132px; margin: 0 auto 10px; filter: drop-shadow(0 8px 24px rgba(255,200,61,.25)); }
+.hero h1 { font-size: clamp(38px, 6vw, 60px); margin: 0; letter-spacing: -1px; }
+.hero .tag { font-size: clamp(18px, 2.4vw, 22px); color: var(--dim); margin: 8px auto 4px; max-width: 760px; }
+.hero .radios { color: var(--accent2); font-weight: 600; margin: 10px 0 26px; }
+.dl { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 16px; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: #04121f; border-color: var(--accent); }
+.btn.primary:hover { background: #7cc6ff; }
+.btn small { font-weight: 500; opacity: .8; }
+.ver { margin-top: 16px; color: var(--dim); font-size: 14px; min-height: 22px; }
+.ver b { color: var(--ok); }
+.shot { margin: 38px auto 0; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+
+/* sections */
+section { padding: 64px 0; border-top: 1px solid var(--line); }
+section:nth-of-type(even) { background: var(--bg2); }
+h2 { font-size: 32px; margin: 0 0 8px; letter-spacing: -.5px; }
+.lead { color: var(--dim); margin: 0 0 30px; max-width: 760px; font-size: 18px; }
+h3 { margin: 0 0 6px; font-size: 18px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px; }
+.card .ic { font-size: 24px; margin-bottom: 6px; }
+.card p, .card ul { margin: 0; color: var(--dim); font-size: 15px; }
+.card ul { padding-left: 18px; }
+.card li { margin: 3px 0; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+.two img { border-radius: var(--r); border: 1px solid var(--line); }
+.two ul { color: var(--dim); padding-left: 20px; }
+.two li { margin: 6px 0; }
+
+/* radios table */
+table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); }
+th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+th { color: var(--dim); font-weight: 600; background: #18264a; }
+tr:last-child td { border-bottom: 0; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.pill.ok { background: rgba(67,212,138,.15); color: var(--ok); }
+.pill.new { background: rgba(255,138,61,.15); color: var(--warn); }
+
+/* install */
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+.steps li { counter-increment: s; position: relative; padding-left: 38px; margin: 10px 0; color: var(--dim); }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #04121f; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+.steps b { color: var(--ink); }
+.code { position: relative; background: #070c17; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; padding-right: 86px; font: 14px/1.5 ui-monospace, Consolas, monospace; color: #cfe6ff; overflow-x: auto; white-space: pre; margin: 10px 0; }
+.code button { position: absolute; right: 8px; top: 8px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 5px 11px; font-size: 13px; cursor: pointer; }
+.code button:hover { border-color: var(--accent); }
+.note { font-size: 14px; color: var(--dim); }
+code { background: #070c17; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 14px; }
+
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.gal figure { margin: 0; }
+.gal img { border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; }
+.gal figcaption { color: var(--dim); font-size: 14px; margin-top: 6px; }
+
+/* lightbox */
+#lb { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: none; place-items: center; z-index: 50; cursor: zoom-out; padding: 20px; }
+#lb.on { display: grid; }
+#lb img { max-height: 94vh; border-radius: 8px; }
+
+footer { padding: 40px 0 60px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; }
+.warn { border-left: 3px solid var(--warn); padding: 10px 16px; background: rgba(255,138,61,.07); border-radius: 0 10px 10px 0; color: var(--dim); font-size: 15px; }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="img/squelchbox-icon.png" alt="">SquelchBox</a>
+  <div class="links">
+    <a href="#features">Features</a><a href="#radios">Radios</a><a href="#network">Network</a><a href="#install">Install</a><a href="#screens">Screenshots</a><a href="https://github.com/RedTech443/squelchbox-releases/releases">Releases</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <img class="duck" src="img/squelchbox-icon.png" alt="Squelch the duck">
+  <h1>SquelchBox</h1>
+  <p class="tag">A radio control deck and net-control station for Windows and Mac. Run your radio over USB, or from anywhere in the house through a Raspberry Pi.</p>
+  <p class="radios">Yaesu FTDX10 · FT-710 · FT-891 · Icom IC-7300 / IC-7300 MK2</p>
+  <div class="dl">
+    <a class="btn primary" href="https://github.com/RedTech443/squelchbox-releases/releases/latest/download/SquelchBox-Setup.exe">⬇ Windows <small>10 / 11</small></a>
+    <a class="btn primary" href="https://github.com/RedTech443/squelchbox-releases/releases/latest/download/SquelchBox-macos-arm64.dmg">⬇ Mac <small>Apple Silicon</small></a>
+    <a class="btn" href="#network">🍓 Raspberry Pi</a>
+  </div>
+  <div class="ver" id="ver">Free for personal use · updates itself</div>
+  <div class="shot"><img src="img/dashboard.png" alt="The SquelchBox Console: frequency, meters, scope and waterfall"></div>
+</div></header>
+
+<section id="new"><div class="wrap">
+  <h2>Recently added</h2>
+  <p class="lead">SquelchBox updates itself: press the gold <b>Update available</b> button when it appears. <a href="https://github.com/RedTech443/squelchbox-releases/releases">All release notes</a>.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🍓</div><h3>Simpler Pi connection</h3><p>No pairing code any more. <b>pi-lan network</b> is always in the top bar: pick it and SquelchBox finds the Pi on your network.</p></div>
+    <div class="card"><div class="ic">🎙️</div><h3>IC-7300 transmit fixes</h3><p>Transmit keeps working after playing or sending a recording, and the radio goes back to its own mic 2 seconds after the app stops transmitting (or keep it on PC audio with <b>Use PC audio</b>).</p></div>
+    <div class="card"><div class="ic">⏯️</div><h3>Recording playback bar</h3><p>The Record tab shows how far a recording has played, both on your speakers and when it's sent on the air.</p></div>
+    <div class="card"><div class="ic">🖱️</div><h3>Mouse wheel everywhere</h3><p>Scroll over any slider to adjust it, including the Gallery controls, which now slide out from a tab on the right.</p></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>Everything for the radio, on one screen</h2>
+  <p class="lead">Tuning, meters, a live scope and waterfall, clean receive audio, transmitting with a PC headset, and a full net-control station with a check-in log and a stream mode for broadcasting the net live.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">📻</div><h3>Radio control</h3><ul>
+      <li>Big frequency display: scroll a digit, type it, or double-click the waterfall</li>
+      <li>Mode, band, memories, AF / RF / squelch, NB, DNR, NAR, ATT, IPO, AGC</li>
+      <li>RF power and MIC gain, antenna tuner, 11 m channel selector</li>
+      <li>Finds your radio, its port and speed by itself</li></ul></div>
+    <div class="card"><div class="ic">🌊</div><h3>Scope and waterfall</h3><ul>
+      <li>Live spectrum and waterfall, fitted to the receive filter</li>
+      <li>Squelch in the app: a squelch line on the scope, so the waterfall stays live</li>
+      <li>Shows your own voice while you transmit</li>
+      <li>Colour themes, including S-meter colours</li></ul></div>
+    <div class="card"><div class="ic">🎚️</div><h3>Receive audio</h3><ul>
+      <li>Noise reduction, low / high cut, auto and manual notch</li>
+      <li>5-band EQ and AGC, with presets for SSB, AM, FM, CW and data</li>
+      <li>Pick where you hear it; one-click Mute for radio and computer</li></ul></div>
+    <div class="card"><div class="ic">🎙️</div><h3>Transmit from the PC</h3><ul>
+      <li>Headset or microphone with an 8-band EQ and compressor</li>
+      <li>Hold to talk, click on / off, space bar or VOX</li>
+      <li>Mic test that doesn't transmit</li>
+      <li>Time-out timer and band limits (US amateur bands by default)</li></ul></div>
+    <div class="card"><div class="ic">📋</div><h3>Net control</h3><ul>
+      <li>Check-in log with time, frequency, channel and signal filled in</li>
+      <li>Database of every net and person: first-timers flagged, regulars welcomed back</li>
+      <li>CSV export and import; share the check-in list on Facebook in one click</li></ul></div>
+    <div class="card"><div class="ic">📺</div><h3>Stream mode</h3><ul>
+      <li>A clean broadcast screen for Facebook Live with OBS</li>
+      <li>Big frequency, meters, waterfall, live check-in board and a NOW TALKING banner</li>
+      <li>ON THE AIR light; Squelch the duck watches the mouse</li></ul></div>
+    <div class="card"><div class="ic">🖼️</div><h3>Gallery</h3><ul>
+      <li>Full-screen artwork with a glowing audio bar that dances to what you hear</li>
+      <li>Six bar styles, 151 built-in pictures or your own</li>
+      <li>Runs smoothly on any computer</li></ul></div>
+    <div class="card"><div class="ic">⏺️</div><h3>Recording</h3><ul>
+      <li>Record what you hear to WAV, named by date, frequency and mode</li>
+      <li>Play, save or delete; optionally send a recording on the air</li></ul></div>
+    <div class="card"><div class="ic">💬</div><h3>Chat and themes</h3><ul>
+      <li>The net ops' Discord chat inside the app</li>
+      <li>Radio-screen looks for each radio, your own call-sign header and logo</li>
+      <li>Theme packs to share, and bigger or smaller with Ctrl + / −</li></ul></div>
+    <div class="card"><div class="ic">🔄</div><h3>Keeps itself up to date</h3><ul>
+      <li>Checks for new versions and shows a gold <b>Update available</b> button</li>
+      <li>Every download is checked against its checksum before installing</li>
+      <li>Never restarts while you're transmitting</li></ul></div>
+  </div>
+</div></section>
+
+<section id="radios"><div class="wrap">
+  <h2>Supported radios</h2>
+  <p class="lead">SquelchBox finds the radio type by itself. One USB cable carries control and audio on every radio here except the FT-891.</p>
+  <table>
+    <tr><th>Radio</th><th>Connection</th><th>Status</th></tr>
+    <tr><td><b>Yaesu FTDX10</b></td><td>USB, Raspberry Pi network, FLRIG</td><td><span class="pill ok">In daily use</span></td></tr>
+    <tr><td><b>Icom IC-7300 / IC-7300 MK2</b></td><td>USB (control, audio and the radio's own scope)</td><td><span class="pill ok">In use</span> <span class="pill new">New</span></td></tr>
+    <tr><td><b>Yaesu FT-710</b></td><td>USB (pick the <i>Enhanced</i> COM port)</td><td><span class="pill new">Written from the manual</span></td></tr>
+    <tr><td><b>Yaesu FT-891</b></td><td>USB for control; audio through an interface on the DATA jack</td><td><span class="pill new">Written from the manual</span></td></tr>
+  </table>
+  <p class="note">Also being tried out: Yaesu's SCU-LAN10 network box, and an SDRplay RSP1A band view on the waterfall.</p>
+</div></section>
+
+<section id="network"><div class="wrap">
+  <h2>Your radio over the network</h2>
+  <div class="two">
+    <div>
+      <p class="lead" style="margin-bottom:14px">Plug the radio into a Raspberry Pi and run it from anywhere in the house, like Yaesu's LAN remote. Controls, receive audio and transmit audio all go over your home network.</p>
+      <ul>
+        <li>Works with a Pi 3, 4, 5, Zero 2 or Pi 2 v1.2 running Raspberry Pi OS.</li>
+        <li>One line installs it; it starts with the Pi and finds the radio and its USB audio.</li>
+        <li>In SquelchBox, pick <b>pi-lan network</b> in the top bar: it searches your network for the Pi, or type its address.</li>
+        <li>Press <b>Update Pi</b> in the app to keep the Pi up to date.</li>
+        <li>If the network drops while transmitting, the Pi unkeys the radio within 3 seconds.</li>
+        <li><b>Sharing with WSJT-X and loggers?</b> SquelchBox can also connect through FLRIG, so they all use the radio at once.</li>
+      </ul>
+    </div>
+    <img src="img/guide-pi.png" alt="Settings, Radio: connecting to a SquelchBox Pi" loading="lazy">
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Install</h2>
+  <p class="lead">Free to download and use for your own personal, non-commercial use.</p>
+  <div class="grid">
+    <div class="card"><h3>🪟 Windows 10 / 11</h3>
+      <ol class="steps">
+        <li>Download <a href="https://github.com/RedTech443/squelchbox-releases/releases/latest/download/SquelchBox-Setup.exe"><b>SquelchBox-Setup.exe</b></a>.</li>
+        <li>Run it. If SmartScreen warns you, choose <b>More info → Run anyway</b> (it isn't code-signed yet).</li>
+        <li>It installs for your user only, no admin password needed, and adds Squelch to your desktop.</li>
+      </ol></div>
+    <div class="card"><h3>🍎 Mac (M1 or newer)</h3>
+      <ol class="steps">
+        <li>Download <a href="https://github.com/RedTech443/squelchbox-releases/releases/latest/download/SquelchBox-macos-arm64.dmg"><b>SquelchBox-macos-arm64.dmg</b></a>.</li>
+        <li>Open it and drag <b>SquelchBox</b> onto <b>Applications</b>.</li>
+        <li>The first time, right-click it and choose <b>Open</b>, then <b>Open</b> again (it isn't notarised yet).</li>
+        <li>Allow microphone access: it's needed for the radio's USB audio.</li>
+      </ol></div>
+    <div class="card"><h3>🍓 Raspberry Pi</h3>
+      <ol class="steps">
+        <li>Plug the radio into the Pi. On the Pi, open a terminal (or SSH in) and run:</li>
+      </ol>
+      <div class="code" id="piline">curl -fsSL https://raw.githubusercontent.com/RedTech443/squelchbox-releases/main/install-pi.sh | sudo sh<button type="button" data-copy="piline">Copy</button></div>
+      <ol class="steps" start="2" style="counter-reset: s 1">
+        <li>In SquelchBox, pick <b>pi-lan network</b> in the top bar and connect.</li>
+      </ol></div>
+  </div>
+  <p class="note" style="margin-top:22px">Then plug the radio into the computer (or the Pi) and press <b>Connect</b>. All files and checksums are on the <a href="https://github.com/RedTech443/squelchbox-releases/releases/latest">Releases page</a>; the full guide is in the <a href="https://github.com/RedTech443/squelchbox-releases#readme">README</a>.</p>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <h2>Screenshots</h2>
+  <p class="lead">The Console, Gallery and stream mode, with the how-to guides. Click a picture to see it full size.</p>
+  <div class="gal">
+    <figure><img src="img/gallery.png" alt="Gallery: artwork with the audio bar" loading="lazy"><figcaption>Gallery: the audio bar dances to what you receive</figcaption></figure>
+    <figure><img src="img/stream.png" alt="Stream mode" loading="lazy"><figcaption>Stream mode for broadcasting the net live</figcaption></figure>
+    <figure><img src="img/guide-controls.png" alt="Console controls, labelled" loading="lazy"><figcaption>The Console's radio controls</figcaption></figure>
+    <figure><img src="img/guide-squelch.png" alt="Squelch line on the scope, labelled" loading="lazy"><figcaption>Squelch in the app keeps the waterfall live</figcaption></figure>
+    <figure><img src="img/guide-audio.png" alt="Audio and transmit controls, labelled" loading="lazy"><figcaption>Receive audio and transmitting from the PC</figcaption></figure>
+    <figure><img src="img/guide-gallery.png" alt="Gallery slide-out, labelled" loading="lazy"><figcaption>Gallery's slide-out controls</figcaption></figure>
+    <figure><img src="img/guide-stream.png" alt="Stream mode, labelled" loading="lazy"><figcaption>Running a net in stream mode</figcaption></figure>
+    <figure><img src="img/guide-record.png" alt="Record tab, labelled" loading="lazy"><figcaption>Recording, and sending a recording on the air</figcaption></figure>
+    <figure><img src="img/guide-facebook.png" alt="Sharing check-ins on Facebook, labelled" loading="lazy"><figcaption>Sharing the check-in list on Facebook</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Operate responsibly</h2>
+  <p class="warn">SquelchBox can key a transmitter. You alone are responsible for operating lawfully, including holding the right licence for every frequency, mode and power level you use. Use it at your own risk.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div>© SquelchBox · Squelch the duck. All rights reserved: free to download and run for personal, non-commercial use. See the <a href="https://github.com/RedTech443/squelchbox-releases/blob/main/LICENSE">licence</a>.</div>
+  <div><a href="https://github.com/RedTech443/squelchbox-releases/releases">All releases</a> · <a href="https://github.com/RedTech443/squelchbox-releases#readme">Full guide</a></div>
+</div></footer>
+
+<div id="lb"><img alt=""></div>
+
+<script>
+// latest version, straight from the Releases page
+fetch('https://api.github.com/repos/RedTech443/squelchbox-releases/releases/latest')
+  .then((r) => r.ok ? r.json() : null)
+  .then((j) => {
+    if (!j || !j.tag_name) return;
+    const d = new Date(j.published_at);
+    document.getElementById('ver').innerHTML = 'Latest version <b>' + j.tag_name.replace(/^v/, '') + '</b> · released ' +
+      d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) +
+      ' · <a href="' + j.html_url + '">what\'s new</a>';
+  }).catch(() => {});
+// copy buttons
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+  const t = document.getElementById(b.dataset.copy).firstChild.textContent.trim();
+  navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1500); });
+}));
+// screenshots full size
+const lb = document.getElementById('lb');
+document.querySelectorAll('.gal img, .two img').forEach((i) => i.addEventListener('click', () => { lb.firstElementChild.src = i.src; lb.classList.add('on'); }));
+lb.addEventListener('click', () => lb.classList.remove('on'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('on'); });
+</script>
+</body>
+</html>
